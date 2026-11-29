@@ -1,0 +1,6 @@
+{
+  "name": "LGED Khulna Progress Tracker",
+  "description": "Project-wise infrastructure progress reporting, financial tracking, and scheme management workspace for LGED Khulna.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_CREWAI_AGENTS"]
+}
