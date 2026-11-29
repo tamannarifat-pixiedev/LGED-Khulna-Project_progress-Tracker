@@ -303,6 +303,23 @@ check(
 );
 check('scheme 2 lengthM round-trips', s2?.lengthM === 25);
 
+// Status values from older sheets may use inconsistent capitalization.
+const statusColumn = sandbox.SCHEME_HEADERS.indexOf('status');
+const progressColumn = sandbox.SCHEME_HEADERS.indexOf('physicalProgress');
+function parseStatus(status, physicalProgress) {
+  const row = Array(sandbox.SCHEME_HEADERS.length).fill('');
+  row[statusColumn] = status;
+  row[progressColumn] = physicalProgress;
+  return sandbox.parseSchemeRows_([sandbox.SCHEME_HEADERS, row], 'p-status')[0].status;
+}
+check('lowercase completed status is normalized', parseStatus('completed', 40) === 'Completed');
+check('lowercase in-progress status is normalized', parseStatus('in progress', 40) === 'In Progress');
+check(
+  'other valid statuses are normalized without changing their meaning',
+  parseStatus('not started', 0) === 'Not Started' &&
+    parseStatus('time expired', 10) === 'Time Expired'
+);
+
 // 4. Update the same project (must reuse the same tab, not create a second one)
 const updated = { ...project, shortName: 'VRRP II', updatedAt: '2026-02-02T00:00:00.000Z' };
 const upserted2 = call('upsert', { project: updated, editorName: 'Md. Sarker' });

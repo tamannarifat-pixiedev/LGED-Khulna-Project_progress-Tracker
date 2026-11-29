@@ -373,9 +373,17 @@ function parseSchemeRows_(rows, projectId) {
     if (empty) continue;
 
     var rawStatus = str_(get(row, 'status')).trim();
-    var status = VALID_STATUSES.indexOf(rawStatus) >= 0
-      ? rawStatus
-      : num_(get(row, 'physicalProgress')) >= 100 ? 'Completed' : 'In Progress';
+    var status = '';
+    var rawStatusLower = rawStatus.toLowerCase();
+    for (var statusIndex = 0; statusIndex < VALID_STATUSES.length; statusIndex++) {
+      if (VALID_STATUSES[statusIndex].toLowerCase() === rawStatusLower) {
+        status = VALID_STATUSES[statusIndex];
+        break;
+      }
+    }
+    if (!status) {
+      status = num_(get(row, 'physicalProgress')) >= 100 ? 'Completed' : 'In Progress';
+    }
 
     schemes.push({
       id: str_(get(row, 'id')).trim() || projectId + '-row-' + i,

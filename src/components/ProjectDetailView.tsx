@@ -81,7 +81,10 @@ export function ProjectDetailView({
       if (selectedGroup !== 'ALL' && (s.groupName?.trim() || 'General') !== selectedGroup) {
         return false;
       }
-      if (selectedStatus !== 'ALL' && s.status !== selectedStatus) {
+      if (
+        selectedStatus !== 'ALL' &&
+        String(s.status).trim().toLowerCase() !== selectedStatus.toLowerCase()
+      ) {
         return false;
       }
       if (!q) return true;
