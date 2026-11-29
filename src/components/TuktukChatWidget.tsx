@@ -668,7 +668,7 @@ export function TuktukChatWidget({
     if (isBrowserSpeechRecognitionSupported()) {
       setIsRecording(true);
       try {
-        const transcript = await listenOnce({ lang: 'bn-BD' });
+        const transcript = await listenOnce({ lang: 'en-US' });
         setIsRecording(false);
         const text = (transcript || '').trim();
         if (!text) {

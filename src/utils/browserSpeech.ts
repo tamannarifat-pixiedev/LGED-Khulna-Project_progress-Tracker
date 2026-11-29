@@ -83,7 +83,7 @@ export function listenOnce(
     );
   }
 
-  const lang = options.lang || 'bn-BD';
+  const lang = options.lang || 'en-US';
 
   return new Promise<string>((resolve, reject) => {
     let recognition: any;
@@ -177,14 +177,31 @@ export function speakWithBrowser(
   }
 
   const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = options.lang || 'bn-BD';
+  utterance.lang = options.lang || 'en-US';
 
   const voices = synth.getVoices();
   const exact = voices.find((v) => v.lang === utterance.lang);
   const loose = voices.find((v) =>
     v.lang?.toLowerCase().startsWith(utterance.lang.slice(0, 2))
   );
-  if (exact) utterance.voice = exact;
+  // Prefer a professional male English voice when available.
+  const male =
+    voices.find(
+      (v) =>
+        v.lang?.toLowerCase().startsWith('en') &&
+        /male|david|daniel|alex|thomas|mark|paul|james|william|andrew/i.test(
+          v.name || ''
+        )
+    ) ||
+    voices.find(
+      (v) =>
+        v.lang?.toLowerCase().startsWith('en') &&
+        !/female|zira|susan|karen|samantha|emily|olivia|ava|sophia/i.test(
+          v.name || ''
+        )
+    );
+  if (male) utterance.voice = male;
+  else if (exact) utterance.voice = exact;
   else if (loose) utterance.voice = loose;
 
   return new Promise<void>((resolve, reject) => {
