@@ -24,7 +24,7 @@ export const UHBP_SCHEMES: SchemeRow[] = [
     billType: '8th R/A',
     physicalProgress: 95,
     financialProgress: 90,
-    status: 'Time Expired',
+    status: 'In Progress',
     remarks: 'One Side Approach Road Complete (8th R/A) · PG Validity 27/09/2024',
   },
   {
@@ -75,7 +75,7 @@ export const UHBP_SCHEMES: SchemeRow[] = [
     billType: '9th R/A',
     physicalProgress: 72,
     financialProgress: 68,
-    status: 'Time Expired',
+    status: 'In Progress',
     remarks: '4 nos Girder & 1 nos Slab Complete (9th R/A) · PG Validity 30/07/2026',
   },
   {

@@ -15,14 +15,7 @@ export function StatusText({ status, compact = false }: StatusTextProps) {
           <span>{compact ? 'Done' : 'Completed'}</span>
         </span>
       );
-    case 'Time Expired':
-      return (
-        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-700 whitespace-nowrap">
-          <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
-          <span>Time Expired</span>
-        </span>
-      );
-    case 'Cancelled':
+        case 'Cancelled':
       return (
         <span className="inline-flex items-center gap-1.5 text-xs font-medium text-rose-700 whitespace-nowrap">
           <Ban className="w-3.5 h-3.5 shrink-0" />

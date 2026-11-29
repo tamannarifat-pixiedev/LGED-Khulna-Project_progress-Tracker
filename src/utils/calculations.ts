@@ -49,7 +49,6 @@ export function deriveStatusFromRow(row: Pick<SchemeRow, 'physicalProgress' | 's
   ) {
     return 'Cancelled';
   }
-  if (row.status === 'Time Expired') return 'Time Expired';
   if (row.physicalProgress >= 100) return 'Completed';
   if (row.physicalProgress <= 0) return 'Not Started';
   return 'In Progress';
@@ -75,7 +74,6 @@ export function computeSummary(schemes: SchemeRow[]): ProjectSummary {
 
   for (const s of schemes) {
     if (s.status === 'Completed') completedCount++;
-    else if (s.status === 'Time Expired') delayedCount++;
     else if (s.status === 'Cancelled') cancelledCount++;
     else if (s.status === 'Not Started') notStartedCount++;
     else inProgressCount++;

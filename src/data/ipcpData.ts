@@ -34,7 +34,7 @@ function makeIpcpRow(
       workCompletionDate.includes('-24')) &&
     physicalProgress < 100
   ) {
-    status = 'Time Expired';
+    status = 'In Progress';
   }
 
   return {

@@ -35,7 +35,7 @@ function makeKdridpRow(
   } else if (remLower.includes('pg validity') || remLower.includes('pg request') || remLower.includes('expired')) {
     // Check if ongoing or expired
     status = physicalProgress < 100 && workCompletionDate && workCompletionDate.includes('2024') && !workCompletionDate.includes('2026') && !workCompletionDate.includes('2027')
-      ? 'Time Expired'
+      ? 'In Progress'
       : 'In Progress';
   }
 

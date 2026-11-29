@@ -333,8 +333,7 @@ export function ProjectDetailView({
               >
                 <option value="Completed">Completed</option>
                 <option value="In Progress">In Progress</option>
-                <option value="Time Expired">Time Expired</option>
-                <option value="Not Started">Not Started</option>
+                                <option value="Not Started">Not Started</option>
                 <option value="Cancelled">Cancelled</option>
               </select>
             ) : (
@@ -630,7 +629,7 @@ export function ProjectDetailView({
             </select>
 
             <div className="flex flex-wrap items-center gap-1">
-              {(['ALL', 'Completed', 'In Progress', 'Time Expired', 'Cancelled'] as const).map(
+              {(['ALL', 'Completed', 'In Progress', 'Cancelled'] as const).map(
                 (st) => (
                   <button
                     key={st}

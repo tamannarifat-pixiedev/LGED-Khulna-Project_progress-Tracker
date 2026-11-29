@@ -443,8 +443,7 @@ export function SchemeEditDrawer({
               >
                 <option value="Completed">Completed</option>
                 <option value="In Progress">In Progress</option>
-                <option value="Time Expired">Time Expired</option>
-                <option value="Not Started">Not Started</option>
+                                <option value="Not Started">Not Started</option>
                 <option value="Cancelled">Cancelled</option>
               </select>
             </div>

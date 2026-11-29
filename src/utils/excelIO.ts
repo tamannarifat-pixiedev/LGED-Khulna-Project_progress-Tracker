@@ -48,7 +48,6 @@ function inferStatus(
 ): SchemeStatus {
   const combined = `${remarks} ${delayedText}`.toLowerCase();
   if (combined.includes('cancel') || combined.includes('বাতিল')) return 'Cancelled';
-  if (combined.includes('expired') || combined.includes('delay')) return 'Time Expired';
   if (phy >= 100) return 'Completed';
   if (phy <= 0) return 'Not Started';
   return 'In Progress';
@@ -606,7 +605,6 @@ export function exportProjectToExcel(project: Project): void {
     'Total Schemes': g.summary.totalSchemes,
     Completed: g.summary.completedCount,
     'In Progress': g.summary.inProgressCount,
-    'Time Expired': g.summary.delayedCount,
     Cancelled: g.summary.cancelledCount,
     'Total Length (km)': g.summary.totalLengthKm,
     [`Estimated Cost (${unitLabel})`]: g.summary.totalEstimatedCost,
@@ -622,7 +620,6 @@ export function exportProjectToExcel(project: Project): void {
     'Total Schemes': grand.totalSchemes,
     Completed: grand.completedCount,
     'In Progress': grand.inProgressCount,
-    'Time Expired': grand.delayedCount,
     Cancelled: grand.cancelledCount,
     'Total Length (km)': grand.totalLengthKm,
     [`Estimated Cost (${unitLabel})`]: grand.totalEstimatedCost,

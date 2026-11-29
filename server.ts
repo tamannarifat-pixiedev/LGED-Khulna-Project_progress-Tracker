@@ -260,7 +260,6 @@ function computeProjectStats(schemes: CompactScheme[]) {
     sumPhysical += phys;
 
     if (s.status === 'Completed') completedCount++;
-    else if (s.status === 'Time Expired') delayedCount++;
     else if (s.status === 'Cancelled') cancelledCount++;
     else if (s.status === 'Not Started') notStartedCount++;
     else inProgressCount++;
@@ -372,7 +371,7 @@ function buildCatalogSummary(projects: CompactProject[]) {
 
 const APP_TOOL_GUIDE = `LGED Khulna Progress Tracker — Complete Tool Guide:
 1. Adding Projects (Add Project): Click "Add Project" in the sidebar or header. Upload any LGED .xlsx, .xls, .csv, or .pdf progress report at the top of the modal to auto-fill Project Code, Short Name, Full Title, District, Reporting Month, Financial Year, Amount Unit (Tk. in Lakh or BDT), Grouping (Upazila/Component/Category), and all scheme rows automatically — then click "Create Project". You can also pick quick presets (e.g., MVMT, TULO-2, CIBRR-2) or enter fields manually.
-2. Editing & Managing Schemes: Open any project from the sidebar to access three tabs — "Progress Table", "Group Summary", and "Fund Allocation". You can filter by Upazila/Component, Status (Completed, In Progress, Time Expired, Cancelled, Not Started), or keyword; click "+ Add Scheme" to add a work; or click Edit/Delete on any scheme row.
+2. Editing & Managing Schemes: Open any project from the sidebar to access three tabs — "Progress Table", "Group Summary", and "Fund Allocation". You can filter by Upazila/Component, Status (Completed, In Progress, Cancelled, Not Started), or keyword; click "+ Add Scheme" to add a work; or click Edit/Delete on any scheme row.
 3. Import & Export: Inside any project, click "Import Sheet" to append or replace schemes from an Excel, CSV, or PDF file. Click "Export Excel" to download a multi-sheet .xlsx workbook (Progress Report + Summary), or use Print view for hardcopy reports.
 4. Google Sheets Live Database (the database): Click "Connect Sheet" to create a new shared Google Sheet (it is created with all 9 default LGED Khulna projects already filled in) or paste an existing Sheet URL/ID to use your own. Everything you edit is written straight back into that Sheet. Sign in with Google to edit - your Google account decides what you may change, based on the Sheet's sharing permissions. You can also copy the "?sheetId=..." link to share synced access across desktop and mobile.
 5. Live Team Workspace (Real-Time Sync & Read-Only View): XEN Sir and any viewer opening the portal link can immediately inspect all live projects, progress tables, fund summaries, Excel exports, and print views in Read-Only mode without signing in. To edit, click "Sign in to Edit" and log in with Google - everyone works on the same shared Google Sheet, so all edits are visible to the whole team instantly. The database is the Google Sheet itself: there is no separate server-side copy.
@@ -423,7 +422,6 @@ async function runTuktukCrewPipeline(body: TuktukRequestBody) {
       notableSchemes: e.schemes
         .filter(
           (s) =>
-            s.status === 'Time Expired' ||
             s.status === 'Cancelled' ||
             s.remainingPayment > 0 ||
             s.physicalProgress < 100
@@ -842,13 +840,11 @@ Return ONLY a JSON object, no prose and no markdown fence, with the keys "detect
         const combinedStatusText = remarks.toLowerCase();
         const status = combinedStatusText.includes('cancel')
           ? 'Cancelled'
-          : combinedStatusText.includes('expired') || combinedStatusText.includes('delay')
-            ? 'Time Expired'
-            : phy >= 100
-              ? 'Completed'
-              : phy <= 0
-                ? 'Not Started'
-                : 'In Progress';
+          : phy >= 100
+            ? 'Completed'
+            : phy <= 0
+              ? 'Not Started'
+              : 'In Progress';
 
         return {
           id: `pdf-${Date.now()}-${idx}-${Math.random().toString(36).slice(2, 6)}`,
@@ -952,3 +948,7 @@ Return ONLY a JSON object, no prose and no markdown fence, with the keys "detect
 }
 
 startServer();
+
+
+
+

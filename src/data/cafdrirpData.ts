@@ -44,7 +44,7 @@ function makeCafRow(
       workCompletionDate.includes('-25')) &&
     physicalProgress < 100
   ) {
-    status = 'Time Expired';
+    status = 'In Progress';
   }
 
   return {

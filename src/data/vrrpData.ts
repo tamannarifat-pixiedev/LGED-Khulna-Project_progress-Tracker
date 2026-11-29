@@ -30,7 +30,7 @@ function makeVrrpRow(
     contractAmount > 0 ? Math.round((amountPaid / contractAmount) * 100) : physicalProgress;
   const remainingPayment = Math.max(0, Math.round((contractAmount - amountPaid) * 100) / 100);
   let status: SchemeStatus = 'In Progress';
-  if (delayedStatus.toLowerCase().includes('expired')) status = 'Time Expired';
+  if (delayedStatus.toLowerCase().includes('expired')) status = 'In Progress';
   else if (remarks.toLowerCase().includes('cancel')) status = 'Cancelled';
   else if (physicalProgress >= 100) status = 'Completed';
   else if (physicalProgress === 0 && contractAmount === 0) status = 'Not Started';

@@ -44,7 +44,7 @@ export function makeKbsRow(
     !workCompletionDate.includes('.26') &&
     physicalProgress < 100
   ) {
-    status = 'Time Expired';
+    status = 'In Progress';
   }
 
   return {

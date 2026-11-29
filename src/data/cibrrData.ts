@@ -23,7 +23,7 @@ export const CIBRR_SCHEMES: SchemeRow[] = [
     billType: '11th R/A',
     physicalProgress: 51,
     financialProgress: 44,
-    status: 'Time Expired',
+    status: 'In Progress',
     remarks: 'Total Span 17 Nos · 118/144 Piles, 13 Pile Cap, 22 Pier, 10 Pier Cap, 28 Girder, 6 Slab Casting Complete · PG 30-06-26',
   },
   {

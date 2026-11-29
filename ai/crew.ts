@@ -173,7 +173,7 @@ export async function runCrew(input: CrewRunInput): Promise<CrewRunResult> {
       `{\n` +
       `  "targetProjectCodes": ["<project code, e.g. 3>"],\n` +
       `  "groupFilter": "<upazila/component/category or null>",\n` +
-      `  "statusFilter": "<Completed | In Progress | Time Expired | Cancelled | Not Started or null>",\n` +
+      `  "statusFilter": "<Completed | In Progress | Cancelled | Not Started or null>",\n` +
       `  "searchKeyword": "<keyword to match in scheme/contractor names or null>",\n` +
       `  "wantsPdfReport": true | false,\n` +
       `  "reportFocus": "<app_help | project_report | filtered_schemes | portfolio_summary>",\n` +
@@ -334,3 +334,4 @@ export async function runCrew(input: CrewRunInput): Promise<CrewRunResult> {
     },
   };
 }
+

@@ -3,7 +3,6 @@ export type CurrencyUnit = 'BDT' | 'Lakh';
 export type SchemeStatus =
   | 'Completed'
   | 'In Progress'
-  | 'Time Expired'
   | 'Cancelled'
   | 'Not Started';
 

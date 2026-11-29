@@ -466,8 +466,7 @@ export function downloadTuktukPdfReport(report: TuktukPdfReport): void {
           if (data.section === 'body' && data.column.index === 8) {
             const val = String(data.cell.raw || '');
             if (val === 'Completed') data.cell.styles.textColor = [4, 120, 87];
-            else if (val === 'Time Expired') data.cell.styles.textColor = [180, 83, 9];
-            else if (val === 'Cancelled') data.cell.styles.textColor = [190, 18, 60];
+                        else if (val === 'Cancelled') data.cell.styles.textColor = [190, 18, 60];
             else data.cell.styles.textColor = [3, 105, 161];
           }
         },
